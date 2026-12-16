@@ -1,0 +1,58 @@
+======================================================================
+HEART DISEASE RISK FACTOR ANALYSIS AND PREDICTION USING DATA SCIENCE
+TASK 7: MODEL EVALUATION REPORT (HELD-OUT TEST SET)
+======================================================================
+
+Cohort & Target Summary:
+  Dataset:                01_Dataset/cleaned_dataset.csv (4,240 rows x 14 cols)
+  Cohort Definition:      Baseline PERIOD == 1 and PREVCHD == 0
+  Positive Class:         INCIDENT_CHD = 1 (observed-follow-up incident CHD)
+  Negative Class:         INCIDENT_CHD = 0 (no recorded CHD during follow-up)
+  Split Strategy:         Stratified 80/20 (random_state=42)
+  Train / Test Samples:   3,392 / 848
+  Test Class Counts:      0 -> 639 (75.35%), 1 -> 209 (24.65%)
+
+----------------------------------------------------------------------
+HELD-OUT TEST SET METRICS (n = 848)
+----------------------------------------------------------------------
+                    Split  Samples  Accuracy  Precision  Recall  F1_Score  ROC_AUC   TN   FP  FN   TP
+Model                                                                                                
+Logistic Regression  Test      848    0.6509     0.3821  0.6746    0.4879   0.7020  411  228  68  141
+Decision Tree        Test      848    0.5059     0.3070  0.7990    0.4436   0.6449  262  377  42  167
+Random Forest        Test      848    0.6462     0.3725  0.6364    0.4700   0.6870  415  224  76  133
+
+----------------------------------------------------------------------
+TRAIN VS. TEST GENERALIZATION GAP (OVERFITTING CHECK)
+----------------------------------------------------------------------
+                     Train_ROC_AUC  Test_ROC_AUC  AUC_Gap (Train-Test)  Train_F1  Test_F1  F1_Gap (Train-Test)  Train_Accuracy  Test_Accuracy
+Model                                                                                                                                        
+Logistic Regression         0.7088        0.7020                0.0068    0.4755   0.4879              -0.0124          0.6403         0.6509
+Decision Tree               0.7287        0.6449                0.0838    0.4968   0.4436               0.0532          0.5640         0.5059
+Random Forest               0.8558        0.6870                0.1688    0.6076   0.4700               0.1376          0.7364         0.6462
+
+----------------------------------------------------------------------
+CONFUSION MATRIX & ERROR INTERPRETATION (TEST SET)
+----------------------------------------------------------------------
+  Logistic Regression: TN=411, FP=228, FN=68, TP=141 | Recall=0.6746, Precision=0.3821, F1=0.4879, ROC-AUC=0.7020
+  Decision Tree: TN=262, FP=377, FN=42, TP=167 | Recall=0.7990, Precision=0.3070, F1=0.4436, ROC-AUC=0.6449
+  Random Forest: TN=415, FP=224, FN=76, TP=133 | Recall=0.6364, Precision=0.3725, F1=0.4700, ROC-AUC=0.6870
+
+  - False Positive (FP): Predicts INCIDENT_CHD = 1 when no CHD event was recorded during follow-up.
+  - False Negative (FN): Predicts INCIDENT_CHD = 0 when an incident CHD event actually occurred.
+  - Class Imbalance Note: Because 75.33% of cases are negative (0), balanced class weights
+    (class_weight='balanced') were used during training, and ROC-AUC / F1 / Recall / Precision
+    are prioritized over raw Accuracy alone.
+
+----------------------------------------------------------------------
+MODEL SELECTION & LIMITATIONS
+----------------------------------------------------------------------
+  Best Performing Baseline Model: Logistic Regression
+    - Highest Held-Out Test ROC-AUC:  0.7020
+    - Highest Held-Out Test F1-Score: 0.4879
+    - Held-Out Test Accuracy:         0.6509
+    - Held-Out Test Precision/Recall: 0.3821 / 0.6746
+    - Smallest train-test generalization gap (Train AUC 0.7088 vs Test AUC 0.7020).
+
+  Important Disclaimers:
+    1. Educational project only — NOT a clinically validated diagnostic system.
+    2. Predicts observed-follow-up incident CHD (up to ~24 years), not fixed 10-year risk.
