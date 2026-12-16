@@ -1,0 +1,21 @@
+Dataset Name: Framingham Heart Study Dataset
+Original Source Platform: AIKosh (IndiaAI)
+Original Source URL: https://aikosh.indiaai.gov.in/home/datasets/details/framingham_heart_study_dataset.html
+
+Local Original File Path: D:\datascience assn 2\Framingham Dataset.csv
+Project Raw Copy Path:    D:\datascience assn 2\Heart_Disease_Project\01_Dataset\raw_dataset.csv
+Raw File Size (bytes):    1407548
+Raw File SHA-256:         e073ce4c60d351f2015c500b5bdf89c3a99ab3dfd0ba525e31a743742d649131
+
+Original Study Information:
+- Longitudinal cardiovascular cohort study dataset containing 11,627 examination records
+  across 39 columns for 4,434 unique participants (RANDID) over up to 3 examination
+  periods (PERIOD 1, 2, and 3).
+- Candidate outcome and follow-up columns observed in the file include: ANYCHD, PREVCHD,
+  TIMECHD, CVD, TIMECVD, MI_FCHD, TIMEMIFC, HOSPMI, TIMEMI, ANGINA, TIMEAP, STROKE,
+  TIMESTRK, DEATH, TIMEDTH, HYPERTEN, and TIMEHYP.
+
+Data Integrity Rule:
+- raw_dataset.csv MUST remain completely unchanged and read-only in spirit throughout the project.
+- All preprocessing and target construction outputs will be saved separately to cleaned_dataset.csv
+  during Phase 4 (Task 2: Data Preparation).
